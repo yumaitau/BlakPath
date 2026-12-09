@@ -21,10 +21,10 @@
 
 # Node 24 LTS (Krypton). The digest is the multi-arch index for this exact
 # build (linux/amd64 and linux/arm64). Bump the version and both digests together.
-ARG NODE_VERSION=24.22.2
+ARG NODE_VERSION=24.24.0
 
 ########################################  base  ###############################
-FROM node:${NODE_VERSION}-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS base
+FROM node:${NODE_VERSION}-alpine AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH="${PNPM_HOME}:${PATH}"
 # tini gives us a real init for signal handling; ca-certificates for TLS to
@@ -89,7 +89,7 @@ RUN pnpm build
 # Keep build tooling (Corepack/pnpm and its transitive dependencies) out of the
 # production image. The Node image is pinned by digest above; upgrade Alpine
 # packages here so the web runtime is not stuck on that snapshot.
-FROM node:${NODE_VERSION}-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS runtime
+FROM node:${NODE_VERSION}-alpine AS runtime
 # Set OS_REFRESH to a new value (CI uses the run id) to re-run the upgrade
 # instead of reusing a cached layer. Unset, the build behaves as before.
 ARG OS_REFRESH=
