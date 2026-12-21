@@ -27,18 +27,19 @@ openssl rand -base64 48
 
 ### Services
 
-| Service          | Purpose                                   | Local endpoint            |
-| ---------------- | ----------------------------------------- | ------------------------- |
-| `web`            | Next.js 16 dev server (hot reload)        | http://localhost:3000     |
-| `worker`         | BullMQ background worker                  | —                         |
-| `postgres`       | PostgreSQL 16                             | localhost:5432            |
-| `redis`          | Redis 7 (queues, ephemeral state)         | localhost:6379            |
-| `minio`          | S3-compatible object storage              | API :9000 / console :9001 |
-| `minio-init`     | Creates evidence + quarantine buckets     | one-shot                  |
-| `clamav`         | Malware scanning daemon                   | localhost:3310            |
-| `mailpit`        | Dev SMTP + web mailbox                    | SMTP :1025 / UI :8025     |
-| `migrate`        | Runs `pnpm db:migrate` before `web` boots | one-shot                  |
-| `otel-collector` | OTLP collector (optional profile)         | :4317 gRPC / :4318 HTTP   |
+| Service            | Purpose                                   | Local endpoint            |
+| ------------------ | ----------------------------------------- | ------------------------- |
+| `web`              | Next.js 16 dev server (hot reload)        | http://localhost:3000     |
+| `worker`           | BullMQ background worker                  | —                         |
+| `postgres`         | PostgreSQL 16                             | localhost:5432            |
+| `redis`            | Redis 7 (queues, ephemeral state)         | localhost:6379            |
+| `minio-data-perms` | Chowns the MinIO volume to uid 65532      | one-shot                  |
+| `minio`            | S3-compatible object storage              | API :9000 / console :9001 |
+| `minio-init`       | Creates evidence + quarantine buckets     | one-shot                  |
+| `clamav`           | Malware scanning daemon                   | localhost:3310            |
+| `mailpit`          | Dev SMTP + web mailbox                    | SMTP :1025 / UI :8025     |
+| `migrate`          | Runs `pnpm db:migrate` before `web` boots | one-shot                  |
+| `otel-collector`   | OTLP collector (optional profile)         | :4317 gRPC / :4318 HTTP   |
 
 Startup ordering is enforced with healthchecks: `web` waits for `postgres` and
 `redis` to be healthy, for `migrate` to complete successfully, and for
