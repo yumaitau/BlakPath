@@ -91,4 +91,4 @@ OpenTelemetry `sdk-node`, the OTLP exporter, and auto-instrumentations are on th
 
 GitHub Actions in `.github/workflows` are pinned to a 40-character commit SHA, with the tag in a comment. Workflow runner labels are unchanged.
 
-Local and example images use a version tag or digest. Production web and worker defaults are `ghcr.io/yumaitau/blakpath:0.1.0` and `ghcr.io/yumaitau/blakpath-worker:0.1.0`. Set `WEB_IMAGE` and `WORKER_IMAGE` to the digest that a release actually published. MinIO and `mc` use the digest-pinned `chainguard/minio` image (see `docker-compose.yml`).
+Local and example images use a version tag or digest. Production web and worker defaults are `ghcr.io/yumaitau/blakpath:0.1.0` and `ghcr.io/yumaitau/blakpath-worker:0.1.0`. Set `WEB_IMAGE` and `WORKER_IMAGE` to the digest that a release actually published. MinIO and `mc` use the digest-pinned `pgsty/silo` image (RELEASE.2026-12-16T00-00-00Z, which fixes CVE-2026-156782; see `docker-compose.yml`). The Chainguard MinIO builds do not contain that fix.

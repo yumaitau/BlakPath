@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Same digest as docker-compose.yml and .github/workflows/ci.yml.
-# `--user 0:0` on the mirror containers: this image defaults to uid 65532, and
-# the backup volume is created root-owned.
-object_storage_image="chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56"
+# Same digest as docker-compose.yml (pgsty/silo, fixes CVE-2026-156782).
+# `--user 0:0` on the mirror containers: the backup volume is created
+# root-owned. Compose runs the server itself as uid 65532.
+object_storage_image="pgsty/silo@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f"
 
 source_project="${RESTORE_SOURCE_PROJECT:-blakpath-restore-source}"
 target_project="${RESTORE_TARGET_PROJECT:-blakpath-restore-target}"
