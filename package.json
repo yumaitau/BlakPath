@@ -20,7 +20,8 @@
       "sharp@<0.35.5": "^0.35.5",
       "source-map-js@<1.2.2": "^1.2.2",
       "systeminformation@<5.33.16": "^5.33.22",
-      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
+      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2",
+      "node-fetch@>=3.0.0 <=3.3.2": "^2.7.0"
     },
     "peerDependencyRules": {
       "ignoreMissing": [
